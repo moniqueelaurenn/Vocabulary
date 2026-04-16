@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LSAT Vocab</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Cormorant Garamond', Georgia, serif; background: #FEFAFB; color: #2D2A26; min-height: 100vh; }
+
+.hero { background: linear-gradient(135deg, #F5E0E6 0%, #FADCE4 50%, #FDE8EE 100%); padding: 28px 40px; border-bottom: 1px solid #F0C8D4; }
+.hero-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #B8899A; margin-bottom: 6px; }
+.hero-word-row { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.hero-word { font-size: 32px; font-weight: 700; color: #5A2D3E; line-height: 1.1; }
+.hero-cat { font-family: 'DM Sans', sans-serif; font-size: 10px; padding: 2px 10px; border-radius: 20px; background: rgba(139,34,82,0.08); color: #9E4B6E; border: 1px solid rgba(139,34,82,0.15); letter-spacing: 1px; text-transform: uppercase; }
+.hero-def { font-size: 16px; color: #6B4555; line-height: 1.5; max-width: 700px; }
+.hero-example { font-size: 14px; color: #A07888; font-style: italic; line-height: 1.5; max-width: 700px; border-left: 2px solid #E0B0C0; padding-left: 14px; margin-top: 10px; }
+
+.nav { padding: 10px 40px; border-bottom: 1px solid #F0D5DC; display: flex; justify-content: space-between; align-items: center; background: #FEFAFB; }
+.nav-tabs { display: flex; }
+.nav-tab { font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 6px 16px; background: transparent; color: #8A8078; border: 1px solid #E0B5C5; cursor: pointer; letter-spacing: 0.5px; text-transform: uppercase; }
+.nav-tab:first-child { border-radius: 6px 0 0 6px; }
+.nav-tab:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+.nav-tab.active { background: #D4819A; color: #fff; font-weight: 600; }
+.add-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 16px; background: transparent; color: #C0687E; border: 1px solid #D4819A; border-radius: 6px; cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s; }
+.add-btn.active { background: #D4819A; color: #fff; }
+
+.form-area { padding: 24px 40px; background: #FDF2F5; border-bottom: 1px solid #F0D5DC; }
+.form-grid { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-row { display: flex; gap: 16px; align-items: flex-end; }
+.form-label { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #8A8078; display: block; margin-bottom: 6px; }
+.form-input { width: 100%; padding: 10px 14px; font-size: 15px; font-family: 'Cormorant Garamond', serif; border: 1px solid #E8D0D8; border-radius: 4px; background: #FEFAFB; outline: none; }
+.form-select { width: 100%; padding: 10px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; border: 1px solid #E8D0D8; border-radius: 4px; background: #FEFAFB; outline: none; color: #2D2A26; }
+.save-btn { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; padding: 10px 32px; background: #D4819A; color: #fff; border: none; border-radius: 4px; cursor: pointer; letter-spacing: 0.5px; white-space: nowrap; }
+.save-btn:disabled { background: #E8D0D8; cursor: default; }
+
+.words-area { padding: 24px 40px; }
+.filters { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+.search-input { padding: 8px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; border: 1px solid #E8D0D8; border-radius: 4px; background: #FEFAFB; outline: none; width: 220px; }
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-pill { font-family: 'DM Sans', sans-serif; font-size: 12px; padding: 6px 14px; background: transparent; color: #8A8078; border: 1px solid #E8D0D8; border-radius: 20px; cursor: pointer; letter-spacing: 0.3px; transition: all 0.15s; }
+.filter-pill.active { background: #D4819A; color: #fff; border-color: #D4819A; }
+
+.word-row { padding: 12px 20px; border-radius: 4px; cursor: pointer; transition: all 0.15s; border: 1px solid transparent; }
+.word-row:hover { background: #FDF2F5; }
+.word-row.even { background: #FEFAFB; }
+.word-row.odd { background: #F9F0F3; }
+.word-row.expanded { padding: 16px 20px; background: #fff; border: 1px solid #E8D0D8; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.word-header { display: flex; justify-content: space-between; align-items: center; }
+.word-left { display: flex; align-items: baseline; gap: 12px; flex: 1; }
+.word-name { font-size: 18px; font-weight: 700; min-width: 180px; }
+.word-def { font-size: 15px; color: #6A6460; line-height: 1.4; }
+.word-right { display: flex; align-items: center; gap: 10px; }
+.word-cat-pill { font-family: 'DM Sans', sans-serif; font-size: 10px; padding: 2px 10px; border-radius: 20px; letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap; }
+.word-arrow { font-size: 12px; color: #C0A0B0; transition: transform 0.2s; }
+.word-arrow.open { transform: rotate(180deg); }
+.word-detail { margin-top: 12px; padding-top: 12px; border-top: 1px solid #F0D5DC; }
+.word-example { font-size: 15px; font-style: italic; color: #A07888; line-height: 1.5; margin-bottom: 12px; }
+.remove-btn { font-family: 'DM Sans', sans-serif; font-size: 11px; padding: 4px 12px; background: transparent; color: #C4736D; border: 1px solid #C4736D; border-radius: 4px; cursor: pointer; letter-spacing: 0.5px; }
+
+.today-footer { padding: 30px 40px; text-align: center; color: #B8899A; font-family: 'DM Sans', sans-serif; font-size: 13px; }
+.tomorrow-word { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #9E4B6E; font-weight: 600; }
+
+.empty { text-align: center; padding: 40px; color: #B8899A; font-family: 'DM Sans', sans-serif; font-size: 14px; }
+
+@media (max-width: 768px) {
+  .hero { padding: 20px 20px; }
+  .hero-word { font-size: 26px; }
+  .hero-word-row { flex-wrap: wrap; gap: 8px; }
+  .nav { padding: 10px 20px; }
+  .form-area { padding: 20px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .words-area { padding: 16px 20px; }
+  .word-left { flex-direction: column; gap: 4px; }
+  .word-name { min-width: auto; }
+  .filters { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const INITIAL_WORDS = [
+  { word: "Analogous", definition: "Similar in relevant ways; comparable", example: "The court found the two cases analogous, applying the same reasoning to both.", category: "Arguments & Reasoning" },
+  { word: "Arbitrary", definition: "Based on random choice rather than reason", example: "The regulation was struck down as arbitrary because it lacked a rational basis.", category: "Arguments & Reasoning" },
+  { word: "Assert", definition: "To state as fact without providing proof", example: "The author asserts that economic growth alone cannot reduce inequality.", category: "Arguments & Reasoning" },
+  { word: "Bolster", definition: "To support or strengthen", example: "New archaeological findings bolster the theory that trade routes existed earlier than believed.", category: "Arguments & Reasoning" },
+  { word: "Concede", definition: "To admit something is true, often while still disagreeing overall", example: "The critic concedes that the policy reduced costs but argues it created worse problems.", category: "Arguments & Reasoning" },
+  { word: "Contention", definition: "A claim or argument being put forward", example: "The author's central contention is that privacy rights must evolve alongside technology.", category: "Arguments & Reasoning" },
+  { word: "Corroborate", definition: "To confirm or support with evidence", example: "The witness testimony corroborated the forensic evidence presented earlier.", category: "Arguments & Reasoning" },
+  { word: "Counterexample", definition: "A specific case that disproves a general claim", example: "Iceland serves as a counterexample to the claim that small nations cannot sustain welfare states.", category: "Arguments & Reasoning" },
+  { word: "Dismiss", definition: "To reject as unworthy of consideration", example: "The researcher dismisses anecdotal evidence in favor of controlled studies.", category: "Arguments & Reasoning" },
+  { word: "Empirical", definition: "Based on observation or experience, not theory", example: "The hypothesis lacks empirical support despite its theoretical elegance.", category: "Arguments & Reasoning" },
+  { word: "Extrapolate", definition: "To extend known data into an unknown area; to infer broadly", example: "It is dangerous to extrapolate from a single study to the entire population.", category: "Arguments & Reasoning" },
+  { word: "Fallacious", definition: "Based on a mistake in reasoning", example: "The argument is fallacious because it assumes correlation implies causation.", category: "Arguments & Reasoning" },
+  { word: "Invoke", definition: "To cite or call upon as authority or justification", example: "The defense invoked the First Amendment to challenge the regulation.", category: "Arguments & Reasoning" },
+  { word: "Posit", definition: "To put forward as fact or as a basis for argument", example: "The economist posits that inflation is driven primarily by supply constraints.", category: "Arguments & Reasoning" },
+  { word: "Presuppose", definition: "To assume beforehand; to take for granted", example: "The argument presupposes that all voters have equal access to information.", category: "Arguments & Reasoning" },
+  { word: "Reconcile", definition: "To make two seemingly conflicting things consistent", example: "The study attempts to reconcile the competing theories of language acquisition.", category: "Arguments & Reasoning" },
+  { word: "Refute", definition: "To prove wrong with evidence or argument", example: "The new data effectively refutes the long-held assumption about gene expression.", category: "Arguments & Reasoning" },
+  { word: "Substantiate", definition: "To provide evidence to support a claim", example: "The plaintiff failed to substantiate her claims of discrimination.", category: "Arguments & Reasoning" },
+  { word: "Undermine", definition: "To weaken or damage, especially gradually", example: "The contradictory findings undermine the study's central conclusion.", category: "Arguments & Reasoning" },
+  { word: "Anomalous", definition: "Deviating from what is standard or expected", example: "The anomalous results suggested a flaw in the experimental design.", category: "Degree & Qualification" },
+  { word: "Categorical", definition: "Without exceptions or conditions; absolute", example: "The senator issued a categorical denial of the allegations.", category: "Degree & Qualification" },
+  { word: "Commensurate", definition: "Corresponding in size or degree; proportional", example: "The punishment should be commensurate with the severity of the offense.", category: "Degree & Qualification" },
+  { word: "Contingent", definition: "Dependent on something else; conditional", example: "The funding is contingent upon the organization meeting specific benchmarks.", category: "Degree & Qualification" },
+  { word: "Equivocal", definition: "Ambiguous, open to more than one interpretation", example: "The study's results were equivocal, supporting neither hypothesis definitively.", category: "Degree & Qualification" },
+  { word: "Exacerbate", definition: "To make worse", example: "The new policy may exacerbate existing inequalities rather than reduce them.", category: "Degree & Qualification" },
+  { word: "Implicit", definition: "Implied but not directly stated", example: "The implicit assumption in the argument is that all participants acted rationally.", category: "Degree & Qualification" },
+  { word: "Inherent", definition: "Existing as a permanent, essential quality", example: "There is an inherent tension between individual liberty and collective security.", category: "Degree & Qualification" },
+  { word: "Mitigate", definition: "To make less severe", example: "The court considered several factors that could mitigate the defendant's sentence.", category: "Degree & Qualification" },
+  { word: "Paramount", definition: "More important than anything else", example: "The safety of the public is of paramount concern in this decision.", category: "Degree & Qualification" },
+  { word: "Preclude", definition: "To prevent from happening", example: "The statute of limitations precludes the filing of charges in this case.", category: "Degree & Qualification" },
+  { word: "Superfluous", definition: "More than what is needed; unnecessary", example: "The additional testimony was deemed superfluous since the point had already been established.", category: "Degree & Qualification" },
+  { word: "Tantamount", definition: "Equivalent in effect; virtually the same as", example: "The restrictions are tantamount to a complete ban on the practice.", category: "Degree & Qualification" },
+  { word: "Tenable", definition: "Able to be defended or maintained", example: "Given the new evidence, the original theory is no longer tenable.", category: "Degree & Qualification" },
+  { word: "Unequivocal", definition: "Leaving no doubt; clear", example: "The court's ruling was unequivocal in its support for the plaintiff.", category: "Degree & Qualification" },
+  { word: "Antithetical", definition: "Directly opposed", example: "The proposal is antithetical to the values the organization claims to uphold.", category: "RC Passages" },
+  { word: "Autonomy", definition: "Self-governance; independence", example: "The debate centers on whether patients have full autonomy over treatment decisions.", category: "RC Passages" },
+  { word: "Codify", definition: "To arrange into a systematic code or collection", example: "The legislature moved to codify the common law protections into statute.", category: "RC Passages" },
+  { word: "Consensus", definition: "General agreement", example: "There is no scientific consensus on the long-term effects of the compound.", category: "RC Passages" },
+  { word: "Delineate", definition: "To describe or outline precisely", example: "The ruling carefully delineates the boundaries of executive authority.", category: "RC Passages" },
+  { word: "Dichotomy", definition: "A division into two contrasting things", example: "The author rejects the dichotomy between nature and nurture as overly simplistic.", category: "RC Passages" },
+  { word: "Didactic", definition: "Intended to teach or instruct", example: "Critics dismissed the novel as overly didactic, sacrificing story for message.", category: "RC Passages" },
+  { word: "Discourse", definition: "Written or spoken communication on a topic", example: "The legal discourse around privacy has shifted dramatically in the digital age.", category: "RC Passages" },
+  { word: "Doctrine", definition: "A set of beliefs or principles held by a group", example: "The doctrine of stare decisis requires courts to follow established precedent.", category: "RC Passages" },
+  { word: "Jurisprudence", definition: "The theory or philosophy of law", example: "Feminist jurisprudence examines how legal structures reflect gender biases.", category: "RC Passages" },
+  { word: "Paradigm", definition: "A typical example or model; a framework of thinking", example: "The discovery forced scientists to abandon the existing paradigm entirely.", category: "RC Passages" },
+  { word: "Pedagogy", definition: "The method and practice of teaching", example: "Progressive pedagogy emphasizes student-directed learning over lecture formats.", category: "RC Passages" },
+  { word: "Pragmatic", definition: "Dealing with things practically rather than theoretically", example: "The court took a pragmatic approach, weighing practical consequences over abstract principles.", category: "RC Passages" },
+  { word: "Precedent", definition: "An earlier event or decision used as a guide", example: "The ruling set a precedent that would influence cases for decades.", category: "RC Passages" },
+  { word: "Polemic", definition: "A strong verbal or written attack on something", example: "The essay reads more as polemic than as balanced analysis.", category: "RC Passages" },
+  { word: "Tenet", definition: "A principle or belief held by a group", example: "A central tenet of the theory is that markets self-correct over time.", category: "RC Passages" },
+  { word: "Conflate", definition: "To combine two things into one, often incorrectly", example: "The argument conflates correlation with causation.", category: "LR Answer Choices" },
+  { word: "Circumvent", definition: "To find a way around an obstacle", example: "The new regulation was designed to prevent companies from circumventing tax obligations.", category: "LR Answer Choices" },
+  { word: "Criterion", definition: "A standard by which something is judged (plural: criteria)", example: "The sole criterion for admission is academic merit.", category: "LR Answer Choices" },
+  { word: "Elicit", definition: "To draw out a response", example: "The cross-examination was designed to elicit an inconsistency in the testimony.", category: "LR Answer Choices" },
+  { word: "Indeterminate", definition: "Not able to be established or decided", example: "The cause of the failure remains indeterminate after the investigation.", category: "LR Answer Choices" },
+  { word: "Pertinent", definition: "Relevant to the matter at hand", example: "Only pertinent evidence is admissible in the proceeding.", category: "LR Answer Choices" },
+  { word: "Plausible", definition: "Seeming reasonable or probable", example: "The defense offered a plausible alternative explanation for the evidence.", category: "LR Answer Choices" },
+  { word: "Stipulate", definition: "To demand or specify as part of an agreement", example: "The contract stipulates a 30-day notice period for termination.", category: "LR Answer Choices" },
+  { word: "Warrant", definition: "To justify or make reasonable", example: "The evidence does not warrant such a strong conclusion.", category: "LR Answer Choices" },
+  { word: "Adjudicate", definition: "To make a formal judgment or decision on a disputed matter", example: "The tribunal was established to adjudicate claims arising from the conflict.", category: "Legal Terms" },
+  { word: "Arbitration", definition: "A method of resolving disputes outside of court using a neutral third party", example: "The employment contract requires all disputes to go through binding arbitration.", category: "Legal Terms" },
+  { word: "Breach", definition: "A violation of a law, duty, or contractual obligation", example: "The landlord's failure to make repairs constituted a breach of the lease agreement.", category: "Legal Terms" },
+  { word: "Consideration", definition: "Something of value exchanged between parties to form a valid contract", example: "Without consideration from both sides, the agreement is not an enforceable contract.", category: "Legal Terms" },
+  { word: "De facto", definition: "In fact, whether by right or not; existing in reality", example: "Although not officially appointed, she served as the de facto leader of the organization.", category: "Legal Terms" },
+  { word: "Due diligence", definition: "Reasonable investigation before entering into an agreement or transaction", example: "The acquiring company conducted extensive due diligence before closing the deal.", category: "Legal Terms" },
+  { word: "Fiduciary", definition: "A person who holds a legal or ethical relationship of trust with another party", example: "As a fiduciary, the financial advisor is legally obligated to act in the client's best interest.", category: "Legal Terms" },
+  { word: "Indemnify", definition: "To compensate for harm or loss; to secure against future loss", example: "The contract requires the vendor to indemnify the buyer against third-party claims.", category: "Legal Terms" },
+  { word: "Injunction", definition: "A court order requiring a party to do or refrain from doing something", example: "The judge issued a preliminary injunction halting construction until the environmental review was complete.", category: "Legal Terms" },
+  { word: "Jurisdiction", definition: "The authority of a court to hear and decide cases", example: "The federal court lacked jurisdiction because the amount in controversy was too low.", category: "Legal Terms" },
+  { word: "Negligence", definition: "Failure to exercise reasonable care, resulting in harm", example: "The hospital was found liable for negligence in the patient's post-operative care.", category: "Legal Terms" },
+  { word: "Prima facie", definition: "At first sight; sufficient to establish a fact unless disproved", example: "The prosecution established a prima facie case of fraud based on the financial records.", category: "Legal Terms" },
+  { word: "Rescind", definition: "To revoke, cancel, or repeal a law, order, or agreement", example: "The buyer sought to rescind the contract after discovering the product was defective.", category: "Legal Terms" },
+  { word: "Stare decisis", definition: "The principle of following precedent in deciding cases", example: "The court declined to overrule the earlier decision, citing stare decisis.", category: "Legal Terms" },
+  { word: "Tort", definition: "A wrongful act leading to civil legal liability", example: "Defamation is classified as an intentional tort under civil law.", category: "Legal Terms" },
+  { word: "Waiver", definition: "The voluntary relinquishment of a known right", example: "By signing the waiver, the participant agreed not to hold the organizers liable for injuries.", category: "Legal Terms" }
+];
+
+const CATEGORIES = ["All", "Arguments & Reasoning", "Degree & Qualification", "RC Passages", "LR Answer Choices", "Legal Terms"];
+const CAT_STYLES = {
+  "Arguments & Reasoning": { bg: "#F5E6E6", color: "#8B2252", border: "#D4A0A0" },
+  "Degree & Qualification": { bg: "#E6EFF5", color: "#2B4C6F", border: "#A0BDD4" },
+  "RC Passages": { bg: "#F0F5E6", color: "#3D5C1E", border: "#B0C4A0" },
+  "LR Answer Choices": { bg: "#F5F0E6", color: "#6B4E1E", border: "#D4C4A0" },
+  "Legal Terms": { bg: "#EDE6F5", color: "#4A2B6F", border: "#B8A0D4" }
+};
+
+let state = {
+  words: [],
+  view: "today",
+  filter: "All",
+  search: "",
+  showAdd: false,
+  expandedWord: null,
+  newWord: "",
+  newDef: "",
+  newExample: "",
+  newCategory: "Arguments & Reasoning"
+};
+
+function loadWords() {
+  try {
+    const saved = localStorage.getItem("lsat-vocab-words");
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed.length > 0) return parsed;
+    }
+  } catch(e) {}
+  return [...INITIAL_WORDS];
+}
+
+function saveWords() {
+  try { localStorage.setItem("lsat-vocab-words", JSON.stringify(state.words)); } catch(e) {}
+}
+
+function getTodayIndex() {
+  const now = new Date();
+  const start = new Date(2026, 0, 1);
+  const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+  return diff % state.words.length;
+}
+
+function getFiltered() {
+  return state.words.filter(w => {
+    const matchCat = state.filter === "All" || w.category === state.filter;
+    const matchSearch = !state.search || w.word.toLowerCase().includes(state.search.toLowerCase()) || w.definition.toLowerCase().includes(state.search.toLowerCase());
+    return matchCat && matchSearch;
+  });
+}
+
+function addWord() {
+  if (!state.newWord.trim() || !state.newDef.trim()) return;
+  state.words.push({ word: state.newWord.trim(), definition: state.newDef.trim(), example: state.newExample.trim(), category: state.newCategory });
+  state.newWord = ""; state.newDef = ""; state.newExample = ""; state.showAdd = false;
+  saveWords(); render();
+}
+
+function removeWord(idx) {
+  state.words.splice(idx, 1);
+  state.expandedWord = null;
+  saveWords(); render();
+}
+
+function render() {
+  const app = document.getElementById("app");
+  const today = state.words[getTodayIndex()];
+  const tomorrow = state.words[(getTodayIndex() + 1) % state.words.length];
+  const filtered = getFiltered();
+
+  let html = '';
+
+  // Hero
+  html += `<div class="hero">
+    <div class="hero-label">Word of the Day · ${new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</div>
+    <div class="hero-word-row">
+      <span class="hero-word">${today.word}</span>
+      <span class="hero-cat">${today.category}</span>
+    </div>
+    <div class="hero-def">${today.definition}</div>
+    ${today.example ? `<div class="hero-example">"${today.example}"</div>` : ''}
+  </div>`;
+
+  // Nav
+  html += `<div class="nav">
+    <div class="nav-tabs">
+      <button class="nav-tab ${state.view === 'today' ? 'active' : ''}" onclick="state.view='today'; render()">Today</button>
+      <button class="nav-tab ${state.view === 'all' ? 'active' : ''}" onclick="state.view='all'; render()">All Words (${state.words.length})</button>
+    </div>
+    <button class="add-btn ${state.showAdd ? 'active' : ''}" onclick="state.showAdd=!state.showAdd; render()">${state.showAdd ? 'Cancel' : '+ Add Word'}</button>
+  </div>`;
+
+  // Add form
+  if (state.showAdd) {
+    const catOptions = CATEGORIES.filter(c => c !== "All").map(c => `<option value="${c}" ${state.newCategory === c ? 'selected' : ''}>${c}</option>`).join('');
+    html += `<div class="form-area">
+      <div class="form-grid">
+        <div><label class="form-label">Word</label><input class="form-input" value="${state.newWord}" oninput="state.newWord=this.value" placeholder="e.g. Stipulate" /></div>
+        <div><label class="form-label">Definition</label><input class="form-input" value="${state.newDef}" oninput="state.newDef=this.value" placeholder="The meaning..." /></div>
+        <div><label class="form-label">Category</label><select class="form-select" onchange="state.newCategory=this.value">${catOptions}</select></div>
+      </div>
+      <div class="form-row">
+        <div style="flex:1"><label class="form-label">Example Sentence (optional)</label><input class="form-input" style="font-style:italic" value="${state.newExample}" oninput="state.newExample=this.value" placeholder="How it's used in context..." /></div>
+        <button class="save-btn" ${!state.newWord.trim() || !state.newDef.trim() ? 'disabled' : ''} onclick="addWord()">Save Word</button>
+      </div>
+    </div>`;
+  }
+
+  // Today footer
+  if (state.view === "today") {
+    html += `<div class="today-footer">
+      <div style="margin-bottom:8px">Tomorrow's word: <span class="tomorrow-word">${tomorrow.word}</span></div>
+      <div>Switch to "All Words" to browse, search, and add to your vocabulary.</div>
+    </div>`;
+  }
+
+  // All words
+  if (state.view === "all") {
+    const pills = CATEGORIES.map(c => `<button class="filter-pill ${state.filter === c ? 'active' : ''}" onclick="state.filter='${c}'; render()">${c}</button>`).join('');
+    
+    html += `<div class="words-area">
+      <div class="filters">
+        <input class="search-input" value="${state.search}" oninput="state.search=this.value; render()" placeholder="Search words..." />
+        <div class="filter-pills">${pills}</div>
+      </div>
+      <div>`;
+
+    if (filtered.length === 0) {
+      html += `<div class="empty">No words found matching your search.</div>`;
+    } else {
+      filtered.forEach((w, i) => {
+        const realIdx = state.words.indexOf(w);
+        const isExpanded = state.expandedWord === realIdx;
+        const cs = CAT_STYLES[w.category] || CAT_STYLES["Arguments & Reasoning"];
+        
+        html += `<div class="word-row ${isExpanded ? 'expanded' : (i % 2 === 0 ? 'even' : 'odd')}" onclick="state.expandedWord=${isExpanded ? 'null' : realIdx}; render()">
+          <div class="word-header">
+            <div class="word-left">
+              <span class="word-name">${w.word}</span>
+              <span class="word-def">${w.definition}</span>
+            </div>
+            <div class="word-right">
+              <span class="word-cat-pill" style="background:${cs.bg};color:${cs.color};border:1px solid ${cs.border}">${w.category}</span>
+              <span class="word-arrow ${isExpanded ? 'open' : ''}">▼</span>
+            </div>
+          </div>
+          ${isExpanded ? `<div class="word-detail">
+            ${w.example ? `<div class="word-example">"${w.example}"</div>` : ''}
+            <button class="remove-btn" onclick="event.stopPropagation(); removeWord(${realIdx})">Remove</button>
+          </div>` : ''}
+        </div>`;
+      });
+    }
+
+    html += `</div></div>`;
+  }
+
+  app.innerHTML = html;
+}
+
+// Init
+state.words = loadWords();
+render();
+</script>
+</body>
+</html>
